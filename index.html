@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARTOFtheLIFE株式会社｜記帳代行・融資支援・経営コンサルティング｜愛知県岡崎市</title>
+<meta name="description" content="愛知県岡崎市のARTOFtheLIFE株式会社。記帳代行、融資支援、収益改善、法人設立支援、SNSコンサルティング、ネットショップ運営まで。数字の管理から事業の成長までを一貫して支えます。">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="ARTOFtheLIFE株式会社">
+<meta property="og:description" content="帳簿の先に、その人の人生がある。愛知県岡崎市から、事業のかたちづくりを支えます。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23B32B2B'/%3E%3Cpath d='M8 8h16v2H8zM8 15h16v2H8zM8 22h16v2H8z' fill='%23F2F1EC'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ARTOFtheLIFE Inc. — single page
+   Concept : 落款（らっかん）— 作品に捺す印
+   Palette : 墨 / 御影石 / 和紙 / 朱 / 藍
+   ========================================================= */
+
+:root{
+  --sumi:#191C1E;          /* 墨 */
+  --sumi-soft:#3C4247;     /* 墨（薄） */
+  --granite:#E4E3DE;       /* 御影石 */
+  --washi:#F4F3EE;         /* 和紙 */
+  --shu:#B32B2B;           /* 朱（落款） */
+  --shu-deep:#8E1F20;
+  --ai:#28405C;            /* 藍 */
+  --line:rgba(25,28,30,.16);
+  --line-soft:rgba(25,28,30,.08);
+
+  --disp:"Shippori Mincho B1", "Yu Mincho", "游明朝", serif;
+  --body:"Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  --latin:"Jost", "Zen Kaku Gothic New", sans-serif;
+
+  --pad:clamp(20px,5vw,64px);
+  --band:clamp(88px,11vw,152px);
+  --max:1180px;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--washi);
+  color:var(--sumi);
+  font-family:var(--body);
+  font-weight:400;
+  font-size:16px;
+  line-height:2;
+  letter-spacing:.045em;
+  word-break:normal;
+  line-break:strict;
+  overflow-wrap:break-word;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:var(--noise);opacity:.28;mix-blend-mode:multiply;
+}
+img,svg{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+h1,h2,h3,h4,p{margin:0;}
+::selection{background:var(--shu);color:var(--washi);}
+
+/* 語句の途中で折り返さないための単位 */
+.np{display:inline-block;}
+
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad);position:relative;z-index:1;}
+.band{padding-block:var(--band);position:relative;}
+
+/* ---------- 落款（signature seal） ---------- */
+.seal{
+  display:grid;place-items:center;
+  background:var(--shu);color:#F7F4EE;
+  font-family:var(--disp);font-weight:600;
+  line-height:1;letter-spacing:0;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
+  position:relative;
+}
+.seal::after{
+  content:"";position:absolute;inset:0;
+  background-image:var(--noise);opacity:.5;mix-blend-mode:screen;pointer-events:none;
+}
+
+/* ---------- ヘッダー ---------- */
+.head{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  transition:background .45s ease, box-shadow .45s ease, padding .45s ease;
+  padding-block:22px;
+}
+.head.is-stuck{
+  background:rgba(244,243,238,.9);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  backdrop-filter:saturate(140%) blur(10px);
+  box-shadow:0 1px 0 var(--line-soft);
+  padding-block:13px;
+}
+.head__in{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.logo{display:flex;align-items:center;gap:11px;}
+.logo__mark{width:30px;height:30px;font-size:16px;flex:none;}
+.logo__txt{line-height:1.25;}
+.logo__en{font-family:var(--latin);font-weight:400;font-size:15px;letter-spacing:.13em;display:block;}
+.logo__jp{font-family:var(--body);font-size:9.5px;letter-spacing:.3em;color:var(--sumi-soft);display:block;}
+
+.nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px);}
+.nav a{font-size:13px;letter-spacing:.12em;position:relative;padding-block:4px;}
+.nav a::after{
+  content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;
+  background:var(--shu);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.nav a:hover::after,.nav a.is-active::after{transform:scaleX(1);transform-origin:left;}
+.nav a.is-active{color:var(--shu);}
+
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);background:none;cursor:pointer;padding:0;position:relative;}
+.burger span{position:absolute;left:11px;width:20px;height:1px;background:var(--sumi);transition:transform .4s,opacity .3s;}
+.burger span:nth-child(1){top:16px;}
+.burger span:nth-child(2){top:24px;}
+.burger.is-open span:nth-child(1){transform:translateY(4px) rotate(15deg);}
+.burger.is-open span:nth-child(2){transform:translateY(-4px) rotate(-15deg);}
+
+/* ---------- ヒーロー ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;}
+.hero__grid{
+  position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:repeating-linear-gradient(to bottom,var(--line-soft) 0 1px,transparent 1px 46px);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 70%,transparent);
+  mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 70%,transparent);
+}
+.hero__in{display:grid;grid-template-columns:1fr auto;gap:clamp(28px,5vw,72px);align-items:center;width:100%;padding-block:130px 90px;}
+.eyebrow{
+  font-family:var(--latin);font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--sumi-soft);display:flex;align-items:center;gap:12px;
+}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--shu);flex:none;}
+.hero__title{
+  font-family:var(--disp);font-weight:600;
+  font-size:clamp(34px,6.6vw,74px);
+  line-height:1.44;letter-spacing:.03em;
+  margin-top:34px;
+}
+.hero__title em{font-style:normal;color:var(--shu);}
+.hero__lead{margin-top:34px;max-width:45em;font-size:15px;color:var(--sumi-soft);line-height:2.3;}
+.hero__meta{
+  margin-top:44px;display:flex;flex-wrap:wrap;gap:10px 26px;
+  font-family:var(--latin);font-size:11.5px;letter-spacing:.22em;color:var(--sumi-soft);
+}
+.hero__meta span{display:flex;align-items:center;gap:9px;}
+.hero__meta span::before{content:"";width:16px;height:1px;background:var(--line);}
+
+/* 落款 2×2（右上→右下→左上→左下で「藝術人生」） */
+.rakkan{
+  width:clamp(148px,17vw,206px);aspect-ratio:1;
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  gap:1px;background:var(--shu);padding:9px;
+  transform:rotate(-2.5deg);
+  box-shadow:0 18px 44px -26px rgba(179,43,43,.75);
+  position:relative;
+}
+.rakkan::after{
+  content:"";position:absolute;inset:0;background-image:var(--noise);
+  opacity:.55;mix-blend-mode:screen;pointer-events:none;
+}
+.rakkan i{
+  font-style:normal;display:grid;place-items:center;
+  font-family:var(--disp);font-weight:800;color:#F7F4EE;
+  font-size:clamp(38px,4.6vw,56px);line-height:1;
+}
+.rakkan i:nth-child(1){grid-area:1/2;}
+.rakkan i:nth-child(2){grid-area:2/2;}
+.rakkan i:nth-child(3){grid-area:1/1;}
+.rakkan i:nth-child(4){grid-area:2/1;}
+.rakkan__cap{
+  margin-top:16px;text-align:center;font-family:var(--latin);
+  font-size:10.5px;letter-spacing:.26em;color:var(--sumi-soft);
+}
+
+.scroll{
+  position:absolute;left:var(--pad);bottom:26px;z-index:2;
+  font-family:var(--latin);font-size:10px;letter-spacing:.3em;color:var(--sumi-soft);
+  display:flex;align-items:center;gap:12px;
+}
+.scroll::after{content:"";width:52px;height:1px;background:var(--sumi-soft);transform-origin:left;animation:pull 2.4s ease-in-out infinite;}
+@keyframes pull{0%,100%{transform:scaleX(.25);opacity:.35;}50%{transform:scaleX(1);opacity:1;}}
+
+/* ---------- セクション見出し ---------- */
+.sechead{display:flex;align-items:baseline;gap:20px;margin-bottom:clamp(38px,5vw,64px);flex-wrap:wrap;}
+.sechead__en{font-family:var(--latin);font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--shu);}
+.sechead__jp{font-family:var(--disp);font-weight:600;font-size:clamp(23px,3.2vw,34px);letter-spacing:.06em;line-height:1.5;}
+.rule{height:1px;background:var(--line);flex:1 1 60px;min-width:40px;transform:translateY(-6px);}
+
+/* ---------- 理念 ---------- */
+.philo{background:var(--granite);}
+.philo__in{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,84px);align-items:start;}
+.tate{
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-family:var(--disp);font-weight:600;
+  font-size:clamp(19px,2.5vw,27px);line-height:2.05;letter-spacing:.14em;
+  height:clamp(300px,42vw,430px);
+  padding-right:6px;border-right:1px solid var(--line);
+}
+.tate em{font-style:normal;color:var(--shu);}
+.philo__body p+p{margin-top:1.9em;}
+.philo__body p{font-size:15.5px;line-height:2.35;color:#2C3134;}
+.philo__sign{margin-top:44px;display:flex;align-items:center;gap:16px;}
+.philo__sign .seal{width:46px;height:46px;font-size:22px;flex:none;}
+.philo__sign b{font-family:var(--disp);font-weight:600;font-size:17px;letter-spacing:.09em;display:block;}
+.philo__sign small{font-family:var(--latin);font-size:10.5px;letter-spacing:.24em;color:var(--sumi-soft);}
+
+/* ---------- 事業内容 ---------- */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);}
+.svc__i{
+  background:var(--washi);padding:clamp(26px,2.7vw,36px) clamp(20px,2.2vw,30px);
+  display:flex;flex-direction:column;gap:16px;
+  transition:background .45s ease;position:relative;
+}
+.svc__i:hover{background:#EFEEE7;}
+.svc__i .seal{width:52px;height:52px;font-size:27px;transition:transform .4s cubic-bezier(.2,.8,.2,1);}
+.svc__i:hover .seal{transform:translateY(-3px) rotate(-3deg);}
+.svc__i h3{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:.05em;line-height:1.6;}
+.svc__i p{font-size:13.5px;line-height:2.05;color:var(--sumi-soft);}
+.svc__i b{
+  position:absolute;top:14px;right:16px;
+  font-family:var(--latin);font-weight:300;font-size:11px;letter-spacing:.16em;color:rgba(25,28,30,.28);
+}
+
+/* ---------- 姿勢 ---------- */
+.stance{background:var(--granite);}
+.stance__list{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(26px,3.4vw,52px);}
+.stance__i{border-top:2px solid var(--sumi);padding-top:24px;}
+.stance__i h3{font-family:var(--disp);font-weight:600;font-size:clamp(19px,2.1vw,23px);letter-spacing:.05em;line-height:1.65;margin-bottom:14px;}
+.stance__i p{font-size:14px;line-height:2.2;color:#2C3134;}
+
+/* ---------- 講義（ダークバンド） ---------- */
+.teach{background:var(--sumi);color:var(--washi);position:relative;overflow:hidden;}
+.teach::before{
+  content:"";position:absolute;inset:0;
+  background-image:repeating-linear-gradient(to bottom,rgba(244,243,238,.05) 0 1px,transparent 1px 44px);
+}
+.teach .sechead__en{color:#D98080;}
+.teach__in{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,6vw,80px);align-items:center;}
+.teach__q{font-family:var(--disp);font-weight:600;font-size:clamp(22px,3.4vw,38px);line-height:1.75;letter-spacing:.05em;}
+.teach__q em{font-style:normal;color:#E5A0A0;}
+.teach__p{margin-top:30px;font-size:14.5px;line-height:2.3;color:rgba(244,243,238,.72);max-width:38em;}
+.teach__card{border:1px solid rgba(244,243,238,.2);padding:clamp(24px,3vw,38px);}
+.teach__card li{display:flex;gap:16px;padding-block:17px;border-bottom:1px solid rgba(244,243,238,.14);}
+.teach__card li:last-child{border-bottom:0;padding-bottom:0;}
+.teach__card li:first-child{padding-top:0;}
+.teach__card span{font-family:var(--latin);font-size:11px;letter-spacing:.2em;color:#D98080;padding-top:7px;flex:none;}
+.teach__card strong{font-family:var(--disp);font-weight:600;font-size:16.5px;letter-spacing:.05em;line-height:1.7;}
+.teach__card small{display:block;font-size:12.5px;line-height:1.9;color:rgba(244,243,238,.6);margin-top:5px;letter-spacing:.03em;}
+
+/* ---------- 会社概要 ---------- */
+.corp__in{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,84px);align-items:start;}
+.corp__seal{width:clamp(108px,12vw,146px);aspect-ratio:1;font-size:clamp(44px,5vw,60px);transform:rotate(1.5deg);}
+.dl{border-top:1px solid var(--line);}
+.dl__row{display:grid;grid-template-columns:150px 1fr;gap:20px;padding-block:22px;border-bottom:1px solid var(--line);}
+.dl__row dt{font-family:var(--latin);font-size:11.5px;letter-spacing:.2em;color:var(--sumi-soft);padding-top:6px;}
+.dl__row dt i{font-style:normal;display:block;font-family:var(--body);font-size:13px;letter-spacing:.13em;color:var(--sumi);margin-bottom:3px;}
+.dl__row dd{margin:0;font-size:15px;line-height:2.1;}
+.dl__row dd .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.dl__row dd .tags span{font-size:12.5px;letter-spacing:.06em;border:1px solid var(--line);padding:4px 11px;color:var(--sumi-soft);}
+
+/* ---------- フッター ---------- */
+.foot{background:var(--sumi);color:rgba(244,243,238,.66);padding-block:clamp(52px,6vw,76px) 30px;}
+.foot__in{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start;}
+.foot__logo{display:flex;align-items:center;gap:12px;}
+.foot__logo .seal{width:34px;height:34px;font-size:18px;flex:none;}
+.foot__logo b{font-family:var(--latin);font-weight:400;font-size:16px;letter-spacing:.13em;color:var(--washi);display:block;}
+.foot__logo small{font-size:10px;letter-spacing:.28em;}
+.foot__addr{font-size:13px;line-height:2;font-style:normal;}
+.foot__nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;letter-spacing:.1em;}
+.foot__nav a:hover{color:var(--washi);}
+.foot__btm{
+  margin-top:44px;padding-top:20px;border-top:1px solid rgba(244,243,238,.14);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-family:var(--latin);font-size:10.5px;letter-spacing:.2em;
+}
+
+/* ---------- 出現アニメーション ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1);}
+.rv.is-in{opacity:1;transform:none;}
+
+/* ---------- ロード演出 ---------- */
+.load-t{opacity:0;transform:translateY(26px);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards;}
+.load-t.d1{animation-delay:.15s;}
+.load-t.d2{animation-delay:.3s;}
+.load-t.d3{animation-delay:.45s;}
+.load-t.d4{animation-delay:.6s;}
+@keyframes up{to{opacity:1;transform:none;}}
+.stamp{opacity:0;animation:stamp 1s cubic-bezier(.16,1,.3,1) .8s forwards;}
+@keyframes stamp{
+  0%{opacity:0;transform:rotate(-9deg) scale(1.5);filter:blur(9px);}
+  60%{opacity:1;transform:rotate(-2.5deg) scale(.97);filter:blur(0);}
+  100%{opacity:1;transform:rotate(-2.5deg) scale(1);filter:blur(0);}
+}
+
+:focus-visible{outline:2px solid var(--shu);outline-offset:3px;}
+
+/* ---------- レスポンシブ ---------- */
+.br-pc{display:inline;}
+@media(max-width:1024px){
+  .svc{grid-template-columns:repeat(2,1fr);}
+  .teach__in{grid-template-columns:1fr;}
+  .stance__list{grid-template-columns:1fr;gap:30px;}
+}
+@media(max-width:860px){
+  .br-pc{display:none;}
+  .burger{display:block;}
+  .nav{
+    position:fixed;inset:0;background:var(--washi);
+    flex-direction:column;justify-content:center;align-items:flex-start;
+    padding:0 var(--pad);gap:26px;
+    clip-path:inset(0 0 100% 0);transition:clip-path .6s cubic-bezier(.7,0,.2,1);
+  }
+  .nav.is-open{clip-path:inset(0 0 0 0);}
+  .nav a{font-family:var(--disp);font-size:22px;letter-spacing:.1em;}
+  .burger{z-index:2;}
+  .hero__in{grid-template-columns:1fr;padding-block:120px 96px;}
+  .rakkan{margin-top:6px;}
+  .philo__in,.corp__in{grid-template-columns:1fr;}
+  .tate{height:auto;max-height:none;writing-mode:horizontal-tb;text-orientation:mixed;border-right:0;border-left:2px solid var(--sumi);padding:0 0 0 18px;font-size:20px;line-height:1.95;}
+  .dl__row{grid-template-columns:1fr;gap:6px;}
+  .dl__row dt{padding-top:0;}
+  .corp__seal{margin-bottom:6px;}
+}
+@media(max-width:540px){
+  .svc{grid-template-columns:1fr;}
+  body{font-size:15px;}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{animation:none!important;transition:none!important;}
+  .rv,.load-t,.stamp{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== ヘッダー ========== -->
+<header class="head" id="head">
+  <div class="wrap head__in">
+    <a href="#top" class="logo" aria-label="ARTOFtheLIFE株式会社 トップへ">
+      <span class="seal logo__mark" aria-hidden="true">藝</span>
+      <span class="logo__txt">
+        <span class="logo__en">ARTOF<em style="font-style:normal;color:var(--shu)">the</em>LIFE</span>
+        <span class="logo__jp">アートオブザライフ株式会社</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="グローバルナビゲーション">
+      <a href="#philosophy">理念</a>
+      <a href="#services">事業内容</a>
+      <a href="#stance">支援の姿勢</a>
+      <a href="#teaching">講義・登壇</a>
+      <a href="#company">会社概要</a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ========== ヒーロー ========== -->
+  <section class="hero">
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <div>
+        <p class="eyebrow load-t">Okazaki, Aichi — Bookkeeping &amp; Business Design</p>
+
+        <h1 class="hero__title load-t d1">
+          帳簿の先に、<br>
+          その人の<em>人生</em>がある。
+        </h1>
+
+        <p class="hero__lead load-t d2">
+          日々の記帳から、融資、収益改善、法人設立まで。<span class="np">ARTOFtheLIFE株式会社は、</span><br class="br-pc">
+          <span class="np">数字を整えることを起点に、</span><span class="np">事業のかたちそのものを</span><span class="np">経営者と一緒に描いていきます。</span>
+        </p>
+
+        <div class="hero__meta load-t d3">
+          <span>記帳代行</span>
+          <span>融資・収益改善</span>
+          <span>法人設立</span>
+          <span>SNS・EC</span>
+        </div>
+      </div>
+
+      <div class="stamp">
+        <div class="rakkan" role="img" aria-label="落款印「藝術人生」— ARTOFtheLIFE">
+          <i>藝</i><i>術</i><i>人</i><i>生</i>
+        </div>
+        <p class="rakkan__cap">ART OF THE LIFE</p>
+      </div>
+    </div>
+    <span class="scroll" aria-hidden="true">SCROLL</span>
+  </section>
+
+  <!-- ========== 理念 ========== -->
+  <section class="band philo" id="philosophy">
+    <div class="wrap">
+      <div class="sechead rv">
+        <span class="sechead__en">Philosophy</span>
+        <h2 class="sechead__jp">理念</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="philo__in">
+        <p class="tate rv">数字は、<br>いちばん静かな<br><em>自己表現</em>である。</p>
+
+        <div class="philo__body rv">
+          <p>
+            売上、経費、利益。<span class="np">帳簿に並ぶ数字は無機質に見えて、</span><span class="np">その実、</span><span class="np">経営者がなにを大切にし、</span><span class="np">どこへ進もうとしてきたかの記録です。</span>
+          </p>
+          <p>
+            ARTOFtheLIFEという社名には、<span class="np">「人生を、作品のように仕上げていく」</span><span class="np">という思いを込めました。</span><span class="np">私たちの仕事は、</span><span class="np">経営者が描こうとしている絵を、</span><span class="np">数字の側から支えることです。</span>
+          </p>
+          <p>
+            記帳代行で足元を整え、<span class="np">融資と収益改善で資金の流れをつくり、</span><span class="np">法人設立やSNS活用で次の一手を用意する。</span><span class="np">窓口はひとつ、</span><span class="np">相談は途切れません。</span>
+          </p>
+
+          <div class="philo__sign">
+            <span class="seal" aria-hidden="true">髙</span>
+            <span>
+              <b>代表取締役　髙橋 重人</b>
+              <small>SHIGETO TAKAHASHI</small>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 事業内容 ========== -->
+  <section class="band" id="services">
+    <div class="wrap">
+      <div class="sechead rv">
+        <span class="sechead__en">Services</span>
+        <h2 class="sechead__jp">事業内容</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="svc">
+        <article class="svc__i rv"><b>01</b>
+          <span class="seal" aria-hidden="true">帳</span>
+          <h3>記帳代行</h3>
+          <p>領収書と通帳をお預かりし、月次で帳簿を整えます。数字が見える状態を保つことが、すべての判断の土台になります。</p>
+        </article>
+
+        <article class="svc__i rv"><b>02</b>
+          <span class="seal" aria-hidden="true">融</span>
+          <h3>融資支援</h3>
+          <p>事業計画と試算表の組み立てから、金融機関との対話まで。借りられる形を、根拠のある数字でつくります。</p>
+        </article>
+
+        <article class="svc__i rv"><b>03</b>
+          <span class="seal" aria-hidden="true">益</span>
+          <h3>収益改善支援</h3>
+          <p>粗利構造と固定費を分解し、伸ばす所と削る所を切り分けます。翌月から動ける施策に落とし込みます。</p>
+        </article>
+
+        <article class="svc__i rv"><b>04</b>
+          <span class="seal" aria-hidden="true">創</span>
+          <h3>法人設立支援</h3>
+          <p>設立の判断時期、資本金、役員構成、決算期の設計まで。設立後の税負担まで見据えて組み立てます。</p>
+        </article>
+
+        <article class="svc__i rv"><b>05</b>
+          <span class="seal" aria-hidden="true">経</span>
+          <h3>経営コンサルティング</h3>
+          <p>資金繰り、組織、値付け、投資判断。社外の立場から、経営者が一人で抱えている論点を一緒に整理します。</p>
+        </article>
+
+        <article class="svc__i rv"><b>06</b>
+          <span class="seal" aria-hidden="true">伝</span>
+          <h3>SNSコンサルティング</h3>
+          <p>誰に何を届けるかを定め、運用の型をつくります。発信を売上につなげるところまでを設計します。</p>
+        </article>
+
+        <article class="svc__i rv"><b>07</b>
+          <span class="seal" aria-hidden="true">商</span>
+          <h3>国内ネットショップ運営</h3>
+          <p>家電を中心としたECを自社で運営。仕入れ、在庫、価格、広告の実務を、当事者として動かしています。</p>
+        </article>
+
+        <article class="svc__i rv"><b>08</b>
+          <span class="seal" aria-hidden="true">通</span>
+          <h3>法人携帯</h3>
+          <p>通信費は毎月固定で出ていく経費です。台数と用途に合わせ、無理のない契約への切り替えをご案内します。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 支援の姿勢 ========== -->
+  <section class="band stance" id="stance">
+    <div class="wrap">
+      <div class="sechead rv">
+        <span class="sechead__en">Our Stance</span>
+        <h2 class="sechead__jp">支援の姿勢</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="stance__list">
+        <div class="stance__i rv">
+          <h3>入口から出口まで、<br>窓口はひとつ。</h3>
+          <p>記帳、融資、収益改善、法人設立、SNS。担当がそれぞれ分かれていると、話は毎回ふりだしに戻ります。一貫して同じ相手が見るから、前提の説明が要りません。</p>
+        </div>
+        <div class="stance__i rv">
+          <h3>自分でも、<br>事業をやっている。</h3>
+          <p>国内向けのネットショップを自社で運営しています。仕入れも在庫も広告費も、自分の資金で動かしている立場から、机上ではない話をします。</p>
+        </div>
+        <div class="stance__i rv">
+          <h3>教える仕事が、<br>助言の精度をつくる。</h3>
+          <p>税理士試験の予備校と大学院で教壇に立っています。人に説明できるまで噛み砕く習慣が、経営者への説明のわかりやすさに直結します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 講義・登壇 ========== -->
+  <section class="band teach" id="teaching">
+    <div class="wrap">
+      <div class="sechead rv">
+        <span class="sechead__en">Teaching</span>
+        <h2 class="sechead__jp" style="color:var(--washi)">講義・登壇</h2>
+        <span class="rule" style="background:rgba(244,243,238,.22)"></span>
+      </div>
+
+      <div class="teach__in">
+        <div class="rv">
+          <p class="teach__q">
+            経営を<em>教える</em>人が、<br>
+            経営を支えている。
+          </p>
+          <p class="teach__p">
+            税理士資格の受験指導と大学院での講義を続けています。<span class="np">制度と理論を毎週言葉にし、</span><span class="np">実務で検証し、</span><span class="np">また教室に持ち帰る。</span><span class="np">この往復が、</span><span class="np">日々のご支援における判断の根拠になっています。</span>
+          </p>
+        </div>
+
+        <ul class="teach__card rv">
+          <li>
+            <span>01</span>
+            <div>
+              <strong>税理士試験 予備校講師</strong>
+              <small>受験生に向けた税法・会計科目の講義を担当。制度の趣旨から解き方までを言語化して伝えています。</small>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <strong>大学院 講師</strong>
+              <small>会計・税務分野の講義を担当。研究と実務の接点を扱い、理論を実際の意思決定に接続します。</small>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <strong>経営者向け 勉強会・セミナー</strong>
+              <small>融資、資金繰り、法人設立、SNS活用など、経営者が判断に迷いやすいテーマを取り上げています。</small>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 会社概要 ========== -->
+  <section class="band" id="company">
+    <div class="wrap">
+      <div class="sechead rv">
+        <span class="sechead__en">Company</span>
+        <h2 class="sechead__jp">会社概要</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="corp__in">
+        <div class="seal corp__seal rv" aria-hidden="true">生</div>
+
+        <dl class="dl rv">
+          <div class="dl__row">
+            <dt><i>会社名</i>Name</dt>
+            <dd>ARTOFtheLIFE株式会社</dd>
+          </div>
+          <div class="dl__row">
+            <dt><i>代表者</i>Representative</dt>
+            <dd>代表取締役　髙橋 重人</dd>
+          </div>
+          <div class="dl__row">
+            <dt><i>所在地</i>Address</dt>
+            <dd>〒444-0825<br>愛知県岡崎市福岡町字上ハ畑53番地</dd>
+          </div>
+          <div class="dl__row">
+            <dt><i>事業内容</i>Business</dt>
+            <dd>
+              記帳代行／各種コンサルティング（融資・収益改善・法人設立）／経営コンサルティング／SNSコンサルティング／国内ネットショップ運営（家電等）／法人携帯／税理士試験予備校および大学院での講師業
+              <div class="tags">
+                <span>記帳代行</span><span>融資支援</span><span>収益改善</span><span>法人設立</span>
+                <span>経営コンサル</span><span>SNSコンサル</span><span>EC運営</span><span>法人携帯</span><span>講師業</span>
+              </div>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== フッター ========== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__in">
+      <div>
+        <div class="foot__logo">
+          <span class="seal" aria-hidden="true">藝</span>
+          <span>
+            <b>ARTOFtheLIFE</b>
+            <small>アートオブザライフ株式会社</small>
+          </span>
+        </div>
+        <address class="foot__addr" style="margin-top:20px">
+          〒444-0825<br>
+          愛知県岡崎市福岡町字上ハ畑53番地
+        </address>
+      </div>
+
+      <nav class="foot__nav" aria-label="フッターナビゲーション">
+        <a href="#philosophy">理念</a>
+        <a href="#services">事業内容</a>
+        <a href="#stance">支援の姿勢</a>
+        <a href="#teaching">講義・登壇</a>
+        <a href="#company">会社概要</a>
+      </nav>
+    </div>
+
+    <div class="foot__btm">
+      <span>&copy; ARTOFtheLIFE Inc.</span>
+      <span>OKAZAKI · AICHI · JAPAN</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---- ヘッダーの状態切り替え ---- */
+  var head = document.getElementById('head');
+  var onScroll = function () {
+    head.classList.toggle('is-stuck', window.scrollY > 40);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---- モバイルメニュー ---- */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('nav');
+  var closeNav = function () {
+    nav.classList.remove('is-open');
+    burger.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'メニューを開く');
+    document.body.style.overflow = '';
+  };
+  burger.addEventListener('click', function () {
+    var open = !nav.classList.contains('is-open');
+    nav.classList.toggle('is-open', open);
+    burger.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') closeNav();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeNav();
+  });
+
+  /* ---- スクロールで要素を出現させる ---- */
+  var items = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry, i) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var delay = (Array.prototype.indexOf.call(el.parentNode.children, el) % 4) * 90;
+        setTimeout(function () { el.classList.add('is-in'); }, delay);
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+  }
+
+  /* ---- 現在地に応じてナビを点灯 ---- */
+  var sections = document.querySelectorAll('section[id]');
+  var links = nav.querySelectorAll('a');
+  var spy = function () {
+    var pos = window.scrollY + window.innerHeight * 0.35;
+    var current = '';
+    sections.forEach(function (sec) {
+      if (pos >= sec.offsetTop) current = sec.id;
+    });
+    links.forEach(function (a) {
+      a.classList.toggle('is-active', a.getAttribute('href') === '#' + current);
+    });
+  };
+  spy();
+  window.addEventListener('scroll', spy, { passive: true });
+})();
+</script>
+
+</body>
+</html>
